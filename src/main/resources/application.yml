@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: resilient-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:postgres}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: always
+
+resilience4j:
+  bulkhead:
+    instances:
+      default:
+        maxConcurrentCalls: 5
+        maxWaitDuration: 0ms
